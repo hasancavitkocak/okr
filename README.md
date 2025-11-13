@@ -1,59 +1,190 @@
-# ProjeAdi
+# OKR Yönetim Sistemi
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.10.
+Premium Apple tarzı tasarım estetiğine sahip, modern bir OKR (Objectives and Key Results) yönetim sistemi.
 
-## Development server
+## 🎯 Özellikler
 
-To start a local development server, run:
+### Hiyerarşik OKR Yapısı
+- **Misyon** → **Objektif** → **Key Result** → **Aktivite**
+- Dönem bazlı organizasyon
+- Takım ve personel atamaları
+- İlerleme takibi ve durum göstergeleri
+
+### Sayfalar
+
+#### 🏠 Dashboard
+- Genel istatistikler ve özet bilgiler
+- Takım performans grafikleri
+- Son misyonlar ve aktif hedefler
+- Renkli ilerleme göstergeleri
+
+#### 🎯 OKR Yönetimi
+- Misyon → Objektif → Key Result → Aktivite hiyerarşisi
+- Dönem bazlı filtreleme
+- Genişletilebilir/daraltılabilir görünüm
+- Takım atamaları
+- İlerleme yüzdeleri ve durum göstergeleri
+- Aktivite yönetimi (Yapılacak, Devam Ediyor, Tamamlandı)
+
+#### 📅 Dönem Yönetimi
+- Dönem oluşturma ve düzenleme
+- Aktif dönem belirleme
+- Başlangıç/bitiş tarihleri
+- Dönem istatistikleri
+
+#### 👥 Takımlar
+- Takım kartları
+- Lider ve üye bilgileri
+- Tamamlanma oranları
+- CRUD işlemleri
+
+#### 🧑‍💼 Personel Yönetimi
+- Personel listesi
+- Rol ve takım atamaları
+- Aktif/pasif durum yönetimi
+- E-posta ve iletişim bilgileri
+
+#### 🔐 Roller & Yetkilendirme
+- Rol tanımlama
+- Yetki matrisi
+- OKR, rapor, personel ve takım yönetimi yetkileri
+
+#### 📊 Raporlar
+- Takım performans analizleri
+- OKR durum dağılımı
+- En iyi performans gösterenler
+- Görsel grafikler ve istatistikler
+
+#### ⚙️ Ayarlar
+- Profil yönetimi
+- Tema seçimi (Açık/Koyu)
+- Dil ayarları (Türkçe/İngilizce)
+- Bildirim tercihleri
+- Güvenlik ayarları
+
+## 🎨 Tasarım Özellikleri
+
+- **Renk Teması**: Mavi gradient (#0076cb → #005a9f)
+- **Glassmorphism**: Cam efektli kartlar ve paneller
+- **Smooth Animations**: Yumuşak geçişler ve hover efektleri
+- **Responsive Design**: Mobil, tablet ve masaüstü uyumlu
+- **Apple Tarzı**: Premium, minimal ve modern tasarım
+
+## 🛠️ Teknolojiler
+
+- **Framework**: Angular 20.3
+- **Styling**: Tailwind CSS 3
+- **UI Components**: PrimeNG
+- **State Management**: Angular Signals
+- **Icons**: Emoji-based icons
+- **Animations**: CSS transitions
+
+## 🚀 Kurulum
 
 ```bash
-ng serve
+# Bağımlılıkları yükle
+npm install
+
+# Geliştirme sunucusunu başlat
+npm start
+
+# Tarayıcıda aç
+http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 📁 Proje Yapısı
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+src/app/
+├── components/
+│   ├── layout/
+│   │   ├── sidebar.component.ts
+│   │   └── header.component.ts
+│   └── shared/
+├── pages/
+│   ├── dashboard.component.ts
+│   ├── okr.component.ts
+│   ├── periods.component.ts
+│   ├── teams.component.ts
+│   ├── employees.component.ts
+│   ├── roles.component.ts
+│   ├── reports.component.ts
+│   └── settings.component.ts
+├── services/
+│   └── okr.service.ts
+├── models/
+│   └── okr.model.ts
+└── data/
+    └── mock-data.ts
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 📊 Veri Modeli
 
-```bash
-ng generate --help
-```
+### Period (Dönem)
+- Dönem adı, başlangıç/bitiş tarihleri
+- Aktif durum
 
-## Building
+### Mission (Misyon)
+- Başlık, açıklama
+- Dönem ilişkisi
+- Objektifler listesi
+- İlerleme yüzdesi
 
-To build the project run:
+### Objective (Objektif)
+- Başlık, açıklama
+- Sorumlu, takım
+- Tarih aralığı, öncelik
+- Key Results listesi
 
-```bash
-ng build
-```
+### Key Result (Anahtar Sonuç)
+- Başlık, ilerleme
+- Sorumlu, takım
+- Durum (Yolunda, Risk Altında, Geride)
+- Aktiviteler listesi
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Activity (Aktivite)
+- Başlık, açıklama
+- Sorumlu, takım
+- Durum (Yapılacak, Devam Ediyor, Tamamlandı)
+- Son tarih
 
-## Running unit tests
+## 🎯 Kullanım
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+1. **Dönem Oluştur**: Dönem Yönetimi sayfasından yeni dönem ekle
+2. **Misyon Tanımla**: OKR Yönetimi'nden misyon oluştur
+3. **Objektif Ekle**: Misyon altına objektifler tanımla
+4. **Key Results**: Her objektif için anahtar sonuçlar belirle
+5. **Aktiviteler**: Key result'lar için aktiviteler planla
+6. **Takip Et**: Dashboard ve Raporlar'dan ilerlemeyi izle
 
-```bash
-ng test
-```
+## 🔄 State Yönetimi
 
-## Running end-to-end tests
+Uygulama Angular Signals kullanarak reaktif state yönetimi sağlar:
+- Otomatik UI güncellemeleri
+- Computed values
+- Performanslı veri akışı
 
-For end-to-end (e2e) testing, run:
+## 🎨 Özelleştirme
 
-```bash
-ng e2e
-```
+`tailwind.config.js` dosyasından renk teması ve animasyonlar özelleştirilebilir.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 📝 Notlar
 
-## Additional Resources
+- Mock data kullanılmaktadır (sayfa yenilendiğinde veriler sıfırlanır)
+- Production için backend entegrasyonu gereklidir
+- Tüm CRUD işlemleri UI state üzerinden çalışır
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🌟 Öne Çıkan Özellikler
+
+- ✅ Tam responsive tasarım
+- ✅ Glassmorphism efektleri
+- ✅ Smooth animasyonlar
+- ✅ Hiyerarşik OKR yapısı
+- ✅ Dönem bazlı filtreleme
+- ✅ Takım ve personel yönetimi
+- ✅ Detaylı raporlama
+- ✅ Rol bazlı yetkilendirme
+
+## 📄 Lisans
+
+MIT License
