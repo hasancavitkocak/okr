@@ -5,7 +5,9 @@ import { SidebarService } from '../../services/sidebar.service';
 
 interface MenuItem {
   label: string;
-  route: string;
+  route?: string;
+  icon?: string;
+  children?: MenuItem[];
 }
 
 @Component({
@@ -28,15 +30,50 @@ interface MenuItem {
       </div>
       
       <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
-        @for (item of menuItems; track item.route) {
-          <a 
-            [routerLink]="item.route"
-            routerLinkActive="bg-gradient-to-r from-[#0076cb] to-[#005a9f] text-white shadow-md active-link"
-            class="block px-4 py-3 rounded-lg transition-smooth hover:bg-gray-100 font-medium text-gray-700"
-            (click)="onMenuClick()"
-          >
-            {{ item.label }}
-          </a>
+        @for (item of menuItems; track item.label) {
+          @if (item.children) {
+            <!-- Parent Menu with Children -->
+            <div class="mb-1">
+              <button 
+                (click)="toggleMenu(item.label)"
+                class="w-full flex items-center justify-between px-4 py-3 rounded-lg transition-smooth hover:bg-gray-100 font-medium text-gray-700"
+              >
+                <div class="flex items-center gap-3">
+                  <i class="pi {{ item.icon }} text-lg"></i>
+                  <span>{{ item.label }}</span>
+                </div>
+                <i class="pi text-xs transition-transform" 
+                   [class.pi-chevron-down]="isExpanded(item.label)"
+                   [class.pi-chevron-right]="!isExpanded(item.label)"></i>
+              </button>
+              @if (isExpanded(item.label)) {
+                <div class="ml-4 mt-1 space-y-1">
+                  @for (child of item.children; track child.route) {
+                    <a 
+                      [routerLink]="child.route"
+                      routerLinkActive="bg-gradient-to-r from-[#0076cb] to-[#005a9f] text-white shadow-md active-link"
+                      class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-smooth hover:bg-gray-100 text-sm font-medium text-gray-700"
+                      (click)="onMenuClick()"
+                    >
+                      <i class="pi {{ child.icon }} text-sm"></i>
+                      <span>{{ child.label }}</span>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          } @else {
+            <!-- Regular Menu Item -->
+            <a 
+              [routerLink]="item.route"
+              routerLinkActive="bg-gradient-to-r from-[#0076cb] to-[#005a9f] text-white shadow-md active-link"
+              class="flex items-center gap-3 px-4 py-3 rounded-lg transition-smooth hover:bg-gray-100 font-medium text-gray-700"
+              (click)="onMenuClick()"
+            >
+              <i class="pi {{ item.icon }} text-lg"></i>
+              <span>{{ item.label }}</span>
+            </a>
+          }
         }
       </nav>
       
@@ -78,15 +115,37 @@ export class SidebarComponent {
   sidebarService = inject(SidebarService);
   
   menuItems: MenuItem[] = [
-    { label: 'Dashboard', route: '/dashboard' },
-    { label: 'OKR Yönetimi', route: '/okr' },
-    { label: 'Dönem Yönetimi', route: '/periods' },
-    { label: 'Takımlar', route: '/teams' },
-    { label: 'Personel', route: '/employees' },
-    { label: 'Roller & Yetkilendirme', route: '/roles' },
-    { label: 'Raporlar', route: '/reports' },
-    { label: 'Ayarlar', route: '/settings' }
+    { label: 'Dashboard', route: '/dashboard', icon: 'pi-home' },
+    { 
+      label: 'Performans', 
+      icon: 'pi-chart-line',
+      children: [
+        { label: 'Performans Kartlarım', route: '/my-performance', icon: 'pi-user' },
+        { label: 'Takım Kartlarım', route: '/team-performance', icon: 'pi-users' }
+      ]
+    },
+    { label: 'OKR Yönetimi', route: '/okr', icon: 'pi-flag' },
+    { label: 'Dönem Yönetimi', route: '/periods', icon: 'pi-calendar' },
+    { label: 'Takımlar', route: '/teams', icon: 'pi-users' },
+    { label: 'Personel', route: '/employees', icon: 'pi-user' },
+    { label: 'Roller & Yetkilendirme', route: '/roles', icon: 'pi-shield' },
+    { label: 'Raporlar', route: '/reports', icon: 'pi-chart-bar' },
+    { label: 'Ayarlar', route: '/settings', icon: 'pi-cog' }
   ];
+
+  expandedMenus = new Set<string>();
+
+  toggleMenu(label: string) {
+    if (this.expandedMenus.has(label)) {
+      this.expandedMenus.delete(label);
+    } else {
+      this.expandedMenus.add(label);
+    }
+  }
+
+  isExpanded(label: string): boolean {
+    return this.expandedMenus.has(label);
+  }
 
   isOpen() {
     return this.sidebarService.isOpen();

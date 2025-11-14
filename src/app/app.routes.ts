@@ -11,6 +11,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/okr-management.component').then(m => m.OkrManagementComponent)
   },
   { 
+    path: 'my-performance', 
+    loadComponent: () => import('./pages/my-performance.component').then(m => m.MyPerformanceComponent)
+  },
+  { 
+    path: 'team-performance', 
+    loadComponent: () => import('./pages/team-performance.component').then(m => m.TeamPerformanceComponent)
+  },
+  { 
     path: 'periods', 
     loadComponent: () => import('./pages/periods.component').then(m => m.PeriodsComponent)
   },

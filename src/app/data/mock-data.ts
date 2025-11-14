@@ -72,6 +72,15 @@ export const mockMissions: Mission[] = [
                 team: 'Ürün Geliştirme',
                 status: 'in-progress',
                 dueDate: new Date('2025-11-30')
+              },
+              {
+                id: 'a2b',
+                title: 'Müşteri geri bildirim analizi',
+                description: 'Toplanan geri bildirimlerin kategorize edilmesi',
+                owner: 'Can Öztürk',
+                team: 'Ürün Geliştirme',
+                status: 'in-progress',
+                dueDate: new Date('2025-11-25')
               }
             ]
           },
@@ -104,6 +113,24 @@ export const mockMissions: Mission[] = [
                 team: 'Müşteri Hizmetleri',
                 status: 'done',
                 dueDate: new Date('2025-10-20')
+              },
+              {
+                id: 'a4b',
+                title: 'Chatbot test senaryoları',
+                description: 'Farklı müşteri senaryoları için test',
+                owner: 'Fatma Çelik',
+                team: 'Müşteri Hizmetleri',
+                status: 'in-progress',
+                dueDate: new Date('2025-11-18')
+              },
+              {
+                id: 'a4c',
+                title: 'Yanıt şablonları güncelleme',
+                description: 'Sık sorulan sorular için şablon hazırlama',
+                owner: 'Hasan Aydın',
+                team: 'Müşteri Hizmetleri',
+                status: 'todo',
+                dueDate: new Date('2025-11-22')
               }
             ]
           }
@@ -167,6 +194,15 @@ export const mockMissions: Mission[] = [
                 team: 'Satış',
                 status: 'todo',
                 dueDate: new Date('2025-12-15')
+              },
+              {
+                id: 'a7b',
+                title: 'Ofis lokasyon değerlendirmesi',
+                description: 'Potansiyel ofis lokasyonlarının analizi',
+                owner: 'Mehmet Kaya',
+                team: 'Satış',
+                status: 'in-progress',
+                dueDate: new Date('2025-11-28')
               }
             ]
           },
@@ -199,6 +235,24 @@ export const mockMissions: Mission[] = [
                 team: 'Satış',
                 status: 'in-progress',
                 dueDate: new Date('2025-12-20')
+              },
+              {
+                id: 'a9b',
+                title: 'Satış sunumu hazırlama',
+                description: 'Kurumsal müşteriler için sunum materyali',
+                owner: 'Zeynep Şahin',
+                team: 'Satış',
+                status: 'done',
+                dueDate: new Date('2025-11-10')
+              },
+              {
+                id: 'a9c',
+                title: 'Müşteri toplantıları planla',
+                description: 'Potansiyel müşterilerle görüşme takvimi',
+                owner: 'Mehmet Kaya',
+                team: 'Satış',
+                status: 'in-progress',
+                dueDate: new Date('2025-11-30')
               }
             ]
           }
@@ -213,7 +267,7 @@ export const mockTeams: Team[] = [
     id: 't1',
     name: 'Ürün Geliştirme',
     leader: 'Ahmet Yılmaz',
-    memberCount: 12,
+    memberCount: 3,
     completionRate: 68,
     members: ['Ahmet Yılmaz', 'Can Öztürk', 'Deniz Arslan']
   },
@@ -221,7 +275,7 @@ export const mockTeams: Team[] = [
     id: 't2',
     name: 'Satış',
     leader: 'Mehmet Kaya',
-    memberCount: 8,
+    memberCount: 3,
     completionRate: 52,
     members: ['Mehmet Kaya', 'Zeynep Şahin', 'Ali Yıldız']
   },
@@ -229,7 +283,7 @@ export const mockTeams: Team[] = [
     id: 't3',
     name: 'Müşteri Hizmetleri',
     leader: 'Ayşe Demir',
-    memberCount: 6,
+    memberCount: 3,
     completionRate: 75,
     members: ['Ayşe Demir', 'Fatma Çelik', 'Hasan Aydın']
   }
@@ -266,6 +320,46 @@ export const mockEmployees: Employee[] = [
     email: 'zeynep@example.com',
     role: 'Çalışan',
     team: 'Satış',
+    status: 'active'
+  },
+  {
+    id: 'e5',
+    name: 'Can Öztürk',
+    email: 'can@example.com',
+    role: 'Çalışan',
+    team: 'Ürün Geliştirme',
+    status: 'active'
+  },
+  {
+    id: 'e6',
+    name: 'Deniz Arslan',
+    email: 'deniz@example.com',
+    role: 'Çalışan',
+    team: 'Ürün Geliştirme',
+    status: 'active'
+  },
+  {
+    id: 'e7',
+    name: 'Ali Yıldız',
+    email: 'ali@example.com',
+    role: 'Çalışan',
+    team: 'Satış',
+    status: 'active'
+  },
+  {
+    id: 'e8',
+    name: 'Fatma Çelik',
+    email: 'fatma@example.com',
+    role: 'Çalışan',
+    team: 'Müşteri Hizmetleri',
+    status: 'active'
+  },
+  {
+    id: 'e9',
+    name: 'Hasan Aydın',
+    email: 'hasan@example.com',
+    role: 'Çalışan',
+    team: 'Müşteri Hizmetleri',
     status: 'active'
   }
 ];
